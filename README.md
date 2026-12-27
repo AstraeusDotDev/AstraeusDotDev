@@ -2,59 +2,70 @@
 
 > *Astraeus converges. The colony emerges.*
 
-Autonomous agent systems that leave receipts. We build RL dojos, event-sourced
-colony infrastructure, and retrieval pipelines where every claim carries
-evidence — **receipts over vibes**.
+**A research lab for local intelligence, autonomous engineering, and verifiable software.**
 
----
+The goal is a lights-out software factory: agents that can discover work, organize around it, build, test, and hand back independently verified results. The point is not to generate more code. It is to deliver more correct, useful work with less human intervention.
 
-## 🏛 Colony Core
+**Receipts over vibes.**
 
-Infrastructure for multi-agent systems that coordinate through traces left in
-shared terrain, not direct messaging.
+## 🧭 The architecture
 
-| Repo | What it is |
-|------|------------|
-| [**colonycore**](https://github.com/AstraeusDotDev/colonycore) | Event store, pheromones, eval catalog, RQGM evaluator models. Stdlib-only shared primitives. |
-| [**ralph**](https://github.com/AstraeusDotDev/ralph) | RalphScript — declarative task parser, gates, scope, receipts. |
-| [**dojo**](https://github.com/AstraeusDotDev/dojo) | Experiment registry, contracts, adapters. |
-| [**aspm**](https://github.com/AstraeusDotDev/aspm) | Skill Package Manager — install, resolve, search skill bundles. |
+```mermaid
+flowchart TD
+    A[Goals and constraints] --> B[Shared work and knowledge]
+    B --> C[Self-organizing workers]
+    C --> D[Deterministic admission and resource leases]
+    D --> E[Isolated execution]
+    E --> F[Independent verification]
+    F -->|Accepted evidence| G[Durable receipts]
+    F -->|Failed check| B
+    G --> B
+```
 
-## 🔍 Retrieval & Knowledge
+Workers should be able to discover dependencies, propose new tasks, request help, and retire when their work is done. Authorization and resource ownership stay deterministic. Acceptance stays independent.
 
-| Repo | What it is |
-|------|------------|
-| [**rag**](https://github.com/AstraeusDotDev/rag) | RAG primitives — chunking, embeddings, store, ingest. |
-| [**crag**](https://github.com/AstraeusDotDev/crag) | Collaborative RAG pipeline — indexer, evaluator, synthesizer. |
-| [**verkle**](https://github.com/AstraeusDotDev/verkle) | Verkle trees — IPA, batch verify, Merkle-backed proofs. |
+[Self-Managing Agent Teams (SMAT)](https://arxiv.org/abs/2612.34628) is a useful research reference for this separation of responsibilities.
 
-## 🥋 Dojos
+## 🔬 Active research
 
-Training grounds where agents grind against real environments under honest,
-receipt-gated evaluation.
+| Area | What we are building toward |
+| :--- | :--- |
+| **Spark** | A resource-aware software factory with durable handoffs, recovery, bounded execution, and independent review. |
+| **Local intelligence** | A repeatable model and inference-engine laboratory. Compare coding ability, long-context reasoning, tool use, quantization, and CPU/GPU placement on real hardware. |
+| **Blood Lab** | Explore [Blood](https://blood-lang.org), Rust, and Lean through real engineering problems, differential tests, and formal verification. |
+| **Dojos** | Reinforcement learning, retro-game emulation, algorithmic puzzles, scientific computing, and competitive problem solving. |
+| **Digital manufacturing** | An experimental design-to-print pipeline: geometry, slicing, printer control, and simulation. Verify each boundary before physical deployment. |
 
-| Repo | What it is |
-|------|------------|
-| [**zelda-dojo**](https://github.com/AstraeusDotDev/zelda-dojo) | NES Zelda as an RL environment — emulators, RAM maps, live bridges. |
-| [**arc-dojo-distributed**](https://github.com/AstraeusDotDev/arc-dojo-distributed) | Distributed ARC Dojo grind coordination via git. |
-| [**kaggriculture-dojo**](https://github.com/AstraeusDotDev/kaggriculture-dojo) · [seed](https://github.com/AstraeusDotDev/kaggriculture-dojo-seed) | Simulation competition agents and their genome seed. |
-| [**biohub-lineage-forge**](https://github.com/AstraeusDotDev/biohub-lineage-forge) | Zebrafish embryo lineage reconstruction dojo. |
+The lab is local-first, with cloud execution where it makes sense. Model quality, memory use, latency, and accepted work per compute-hour matter more than parameter counts alone.
 
-## 🌱 Artificial Life
+## 🧪 How we measure progress
 
-| Repo | What it is |
-|------|------------|
-| [**alife**](https://github.com/AstraeusDotDev/alife) | Deterministic artificial life — brain, world, ecology, evolution, replay. |
-| [**metroid**](https://github.com/AstraeusDotDev/metroid) | NES Metroid — RAM map, observation spec, policy, NUS adapter. |
+- Pin inputs, toolchains, and source revisions.
+- Test against reference implementations and held-out cases.
+- Include negative controls; a verifier must reject deliberately broken results.
+- Record actual resource use and distinguish synthetic tests from real-world outcomes.
+- Preserve evidence across failures, restarts, and handoffs.
+- Track upstream changes when porting software across languages.
+
+These are active experiments, not production-readiness claims. A passing component test does not establish that the entire system works unattended.
+
+## 🏛 Foundations
+
+Earlier Astraeus research established the colony primitives, event-sourced coordination, declarative task contracts, retrieval pipelines, and experiment registries that inform the current work.
+
+The portfolio also includes artificial life, NES learning environments, distributed ARC experiments, and scientific competition dojos. Most research repositories are private while their source, evidence, and licensing are prepared for broader release.
+
+[Explore the public repositories](https://github.com/AstraeusDotDev?tab=repositories) · [Blood fork](https://github.com/AstraeusDotDev/blood)
 
 ---
 
 ## Operating doctrine
 
-- **Observe the terrain. Read traces before writing new ones.**
-- Small, reversible slices beat heroic rewrites.
-- Every completion carries a receipt; every gate fails closed.
-- Agents verify their own work — human judgment stays sovereign.
+- Discover and organize work collaboratively.
+- Grant authority explicitly; fail closed at uncertain boundaries.
+- Verify independently; record what happened.
+- Prefer small, reversible increments to heroic rewrites.
+- Keep human judgment sovereign.
 
 ```
      ✦
